@@ -30,6 +30,12 @@ async def check():
             assert b'Content-Length: %d'%len(body) in header
             assert (gzip.decompress(body) if compressed else body)==html
             Path(str(path)+'.gz').write_bytes(gzip.compress(html))
+        english=Path(tmp)/'en.html'
+        english.write_bytes(b'English panel')
+        stream=Stream(b'identity')
+        stream.req=stream.req.replace(b'GET / ',b'GET /en ')
+        await web.handle(stream,stream)
+        assert stream.data.endswith(b'English panel')
         stream=Stream(b'')
         await web.reply(stream,'200 OK',{'ok':True})
         header,body=bytes(stream.data).split(b'\r\n\r\n')

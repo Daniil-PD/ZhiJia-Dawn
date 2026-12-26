@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZhiJia Dawn · ESP32-C3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11131e;color:#fff4ea;font:16px/1.5 system-ui,sans-serif}
+main{width:min(94%,760px);margin:32px auto}nav,footer{display:flex;align-items:center;justify-content:space-between}
+header,section{border-radius:24px;padding:clamp(20px,5vw,36px);margin:18px 0;background:#1e2131}
+header{background:radial-gradient(circle at 85% 76%,#ffe4ac 0%,#ffab79 9%,transparent 9.3%),radial-gradient(circle at 85% 76%,#dd786f 0%,#503953 22%,#25263b 65%);position:relative;overflow:hidden}
+header:after{content:'';position:absolute;bottom:-52px;right:-60px;transform:rotate(-9deg);width:48%;height:100px;border-radius:60%;background:#27283e}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.05em;line-height:1.1}h2{font-size:22px}
+header p{max-width:65%;margin:0}p,label,footer{color:#c7c9dc}strong,a{color:#ffc494}button,input{font:inherit;color:inherit;padding:12px 16px;border:0;border-radius:12px;background:#303549}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#flash{background:#ffc494;color:#201b26;font-weight:650;width:100%;margin-top:16px}
+#password{width:100%;margin:8px 0 12px}#lang{padding:7px 14px}#status{margin-top:12px;color:#ffca9f}footer{font-size:14px;flex-wrap:wrap;gap:12px}
+</style>
+<main>
+<nav><b>◒ &nbsp; ZhiJia Dawn</b><button id="lang">Русский</button></nav>
+<header><h1 data-ru="Световой будильник">Sunrise alarm</h1><p data-ru="Установка по USB · ESP32-C3 · 4 МБ">USB installation · ESP32-C3 · 4 MB</p></header>
+<section>
+<h2 data-ru="1. Подключите плату">1. Connect the board</h2>
+<p data-ru="Используйте USB-кабель с передачей данных и Chrome или Edge на компьютере. Закройте программы, занявшие порт.">Use a USB data cable and desktop Chrome or Edge. Close any serial monitors.</p>
+<h2 data-ru="2. Задайте пароль">2. Set a password</h2>
+<label for="password" data-ru="От 12 до 32 латинских букв и цифр. Сохраните пароль для Wi-Fi платы и панели. Он останется в браузере только до закрытия страницы.">Use 12–32 letters (A–Z, a–z) or digits. Save this password for the hotspot and dashboard. The installer keeps it only in this tab.</label>
+<input id="password" type="password" autocomplete="off" minlength="12" maxlength="32" pattern="[a-zA-Z0-9]{12,32}" required>
+<label><input type="checkbox" id="show"> <span data-ru="Показать пароль">Show password</span></label>
+<p><strong data-ru="Установка удалит прошивку и все настройки платы.">Installation erases the board’s firmware and all settings.</strong></p>
+<label><input type="checkbox" id="erase"> <span data-ru="Я сохранил нужные данные и согласен стереть плату">I have backed up my data and agree to erase the board</span></label>
+<esp-web-install-button id="install"><button id="flash" slot="activate" disabled data-ru="Установить прошивку">Install firmware</button>
+<span slot="unsupported" data-ru="Откройте страницу в Chrome или Edge на компьютере.">Open in desktop Chrome or Edge.</span>
+<span slot="not-allowed" data-ru="Требуется HTTPS или localhost.">HTTPS or localhost required.</span></esp-web-install-button>
+<p id="status" role="status"></p>
+</section>
+<section><h2 data-ru="3. Подключите лампу">3. Connect the lamp</h2>
+<p data-ru="Выберите USB-порт и нажмите Install. После завершения нажмите RESET на плате и подключитесь к сети ZhiJia-XXXX с выбранным паролем.">Select the USB port and choose Install. When finished, press RESET and join ZhiJia-XXXX with your password.</p>
+<a href="http://192.168.4.1/" data-ru="Открыть панель →">Open dashboard →</a>
+<p data-ru="Откройте «Привязка лампы». Включите лампу настенным выключателем и сразу нажмите «Привязать». Проверьте часовой пояс.">Open Pair a lamp. Turn on the lamp at the wall and immediately press Pair. Check your time zone.</p></section>
+<footer><a href="https://github.com/Daniil-PD/ZhiJia-Dawn">GitHub</a><a href="vendor/LICENSE">ESP Web Tools</a><a href="MicroPython-LICENSE.txt">MicroPython</a></footer>
+</main>
+<script type="module" src="install.js"></script>
+</html>

@@ -17,9 +17,10 @@ def checksum(data):
             crc=(crc>>1)^(0x8408 if crc&1 else 0)
     return data+(crc^65535).to_bytes(2,'little')
 
-def packet(v,cmd,pct,n,tone=None):
-    a,b,c,g=0xdf,0x49,0xfc,127
-    op={'on':165,'off':166,'dim':173,'temp':174,'white':168}[cmd]
+def packet(v,cmd,pct,n,tone=None,remote=0xdf49fc,group=127):
+    a,b,c=remote.to_bytes(3,"big")
+    g=group
+    op={'on':165,'off':166,'dim':173,'temp':174,'white':168,'pair':162,'unpair':163}[cmd]
     x=(pct*250+50)//100
     y=0
     if cmd=='white':
@@ -30,8 +31,8 @@ def packet(v,cmd,pct,n,tone=None):
     if v==0:
         h,l=divmod(pct*10,256)
         m=n^l
-        code={'on':179,'off':178,'dim':181,'temp':183}[cmd]
-        raw=bytes([8,128,152,m^a,m,m^255,m^h,m^code,m^b,l^a,n])
+        code={'on':179,'off':178,'dim':181,'temp':183,'pair':180,'unpair':176}[cmd]
+        raw=bytes([8,128,152,m^a,m,m^g,m^h,m^code,m^b,l^a,n])
         data=b'\xf9\x08\x49'+whiten(whiten(checksum(raw),127),55)
     elif v==1:
         m=b^c^16

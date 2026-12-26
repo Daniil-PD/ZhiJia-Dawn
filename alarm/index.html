@@ -23,9 +23,9 @@
 #cancel{margin-top:12px;width:100%}#bed[hidden],#bed form[hidden]{display:none}
 #energy{float:right;color:#a7dfcf;font-size:13px}
 </style>
-<main><header><b>◒ &nbsp;Свет</b><span id="conn">Zhi Jia · ESP32</span></header>
+<main><header><b>◒ &nbsp;Свет</b><a id="language" href="/en">English</a><span id="conn">Zhi Jia · ESP32</span></header>
 <section class="hero"><svg viewBox="0 0 450 175" preserveAspectRatio="xMaxYMax slice"><defs><radialGradient id="glow"><stop stop-color="#ffbc72"/><stop offset=".45" stop-color="#ed836b" stop-opacity=".67"/><stop offset="1" stop-color="#ad6380" stop-opacity="0"/></radialGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ff9867"/></linearGradient></defs><circle cx="323" cy="107" r="180" fill="url(#glow)"/><circle cx="323" cy="107" r="85" fill="none" stroke="#fff3" stroke-dasharray="2 7"/><circle cx="323" cy="107" r="54" fill="url(#sun)"/><path d="M75 175 Q165 95 260 121 T450 87V175" fill="#62435c"/><path d="M50 175 Q180 125 280 143 T450 108V175" fill="#392f4c"/><path d="M150 175 Q235 132 333 154 T450 136V175" fill="#25263a"/></svg><div><small id="date">СВЕТОВОЙ БУДИЛЬНИК</small><div id="time">Рассвет</div><div id="status">Вечер и утро в своём ритме</div></div></section>
-<form id="login"><section><h2>Подключение к лампе</h2><label>Код доступа к модулю<input id="key" type="password" required autocomplete="current-password" placeholder="Пароль сети ZhiJia-E8C8"></label><button class="primary full">Открыть панель</button><p>Код совпадает с паролем точки доступа модуля. Он сохранится в этом браузере.</p></section></form>
+<form id="login"><section><h2>Подключение к лампе</h2><label>Код доступа к модулю<input id="key" type="password" required autocomplete="current-password" placeholder="Пароль сети ZhiJia-XXXX"></label><button class="primary full">Открыть панель</button><p>Код совпадает с паролем точки доступа модуля. Он сохранится в этом браузере.</p></section></form>
 <div id="app" hidden>
 <section id="stats" aria-label="Состояние ESP32-C3">
 <div><small>Температура чипа</small><b id="temp">—</b></div>
@@ -35,6 +35,14 @@
 </section>
 <details><summary>Диагностика</summary><p id="diag" style="white-space:pre-line"></p></details>
 <p id="warnings" role="alert" hidden style="color:#ffb997"></p>
+<details id="lamp"><summary>Привязка лампы</summary>
+<p>Пульт <b id="remote"></b> · Настройте версию и группу, затем сохраните их. Если версия неизвестна, начните с v2.</p>
+<form id="profile"><div class="pair"><label>Протокол<select id="version"><option value="2">Zhi Jia v2</option><option value="1">Zhi Jia v1</option><option value="0">Zhi Jia v0</option></select></label>
+<label>Группа<input type="number" id="group" min="1" max="127" required></label></div>
+<button class="full">Сохранить параметры лампы</button></form>
+<p>Отключите остальные лампы. Включите нужную настенным выключателем и сразу нажмите «Привязать». Проверьте кнопками включения и выключения.</p>
+<div class="pair" style="margin-top:14px"><button class="primary" id="pair">Привязать</button><button id="unpair">Отвязать</button></div>
+<p role="status" id="pairState"></p></details>
 <details id="network"><summary>Wi-Fi и часы</summary><p id="wifiState"></p><p><a id="link"></a></p><form id="wifi"><label>Домашняя сеть 2,4 ГГц<input id="ssid" required maxlength="32" autocomplete="off"></label><label>Пароль сети<input id="pw" type="password" maxlength="63" autocomplete="off"></label><button class="full">Подключить к Wi-Fi</button></form>
 <p>После подключения вернитесь в домашнюю сеть. Точка модуля отключится через 2 минуты.</p><hr style="border:0;border-top:1px solid #ffffff20;margin:20px 0"><div class="row"><button id="sync">Сверить часы</button><small id="src"></small></div><p>Без интернета установите время с этого устройства. После отключения питания повторите синхронизацию.</p></details>
 <section id="bed"><h2>☾ &nbsp;Быстрый закат</h2>
@@ -60,7 +68,7 @@ async function api(path,data={}){
  const res=await fetch('/'+path,{method:'POST',headers:{'X-Key':key,'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(11000)})
  if(res.status===403){localStorage.removeItem('lampKey');key=null;started=false;$('app').hidden=true;$('login').hidden=false;throw Error('Проверьте код доступа')}
  const v=await res.json()
- if(!res.ok)throw Error(({window:'Выберите период отпуска от 1 до 12 часов',minutes:'Укажите от 1 до 180 минут',brightness:'Начальная яркость рассвета должна быть не выше конечной, а у заката — наоборот.',duration:'Переход должен длиться от 1 минуты до 12 часов',overlap:'Расписание пересекается. Проверьте и время после подъёма.',wifi:'Проверьте имя сети и пароль',amdays:'Выберите дни рассвета',pmdays:'Выберите дни заката'})[v.err]||'Проверьте настройки')
+ if(!res.ok)throw Error(({profile:'Сначала сохраните версию и группу',busy:'Дождитесь окончания передачи',window:'Выберите период отпуска от 1 до 12 часов',minutes:'Укажите от 1 до 180 минут',brightness:'Начальная яркость рассвета должна быть не выше конечной, а у заката — наоборот.',duration:'Переход должен длиться от 1 минуты до 12 часов',overlap:'Расписание пересекается. Проверьте и время после подъёма.',wifi:'Проверьте имя сети и пароль',amdays:'Выберите дни рассвета',pmdays:'Выберите дни заката'})[v.err]||'Проверьте настройки')
  return v
 }
 function drawStats(m){
@@ -72,6 +80,9 @@ function drawStats(m){
  $('up').textContent=u==null?'—':(u>=86400?Math.floor(u/86400)+' дн. ':'')+[Math.floor(u/3600)%24,Math.floor(u/60)%60,u%60].map(pad).join(':')
 }
 function draw(v){
+ $('remote').textContent=v.remote
+ $('pairState').textContent=({sending:'Идёт передача…',sent:'Команда отправлена. Лампа не подтверждает приём.',failed:'Ошибка передачи BLE'})[v.pairState]||''
+ for(const id of ['pair','unpair'])$(id).disabled=v.pairState==='sending'
  if(started && Date.now()>editingUntil && !document.querySelector('#manual input:focus')){
   if(v.level>0)$('level').value=v.level
   if(v.color!=null)$('tone').value=v.color
@@ -94,7 +105,7 @@ function draw(v){
  if(v.testing)warnings.push('Проверяем новую сеть Wi-Fi…')
  if(v.wifiError)warnings.push('Новая сеть недоступна. Настройки не изменены.')
  for(const k of Object.keys(v.faults))warnings.push(({scheduler:'Ошибка расписания',power:'Ошибка питания или Bluetooth',memory:'Мало памяти',wifi:'Перезапуск Wi-Fi',web:'Перезапуск панели'})[k]||k)
- for(const [k,val] of Object.entries(v.storage))warnings.push(({schedule:'Расписание',wifi:'Wi-Fi',until:'Срок выключения'})[k]+' — '+({backup:'загружена резервная копия',invalid:'данные повреждены',write:'ошибка записи'})[val])
+ for(const [k,val] of Object.entries(v.storage))warnings.push(({profile:'Параметры лампы',schedule:'Расписание',wifi:'Wi-Fi',until:'Срок выключения'})[k]+' — '+({backup:'загружена резервная копия',invalid:'данные повреждены',write:'ошибка записи'})[val])
  $('warnings').hidden=!warnings.length
  $('warnings').textContent=warnings.join(' · ')
  $('powerInfo').textContent=(v.metrics.mhz||'—')+' МГц · Bluetooth '+(v.metrics.bt?'активен':'выключен')
@@ -126,11 +137,15 @@ function preview(){
 for(let i=-720;i<=840;i+=15)$('tz').add(new Option('UTC'+(i<0?'−':'+')+pad(Math.floor(Math.abs(i)/60))+':'+pad(Math.abs(i)%60),i))
 for(let id of days)'Пн Вт Ср Чт Пт Сб Вс'.split(' ').forEach((d,i)=>{let b=document.createElement('button');b.type='button';b.textContent=d;b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('yes'));$(id).append(b)})
 function fill(v){
+ $('version').value=v.profile[0]
+ $('version').onchange()
+ $('group').value=v.profile[1]
+ $('lamp').open=!v.ssid
  let c=v.cfg
  for(let id of times)$(id).value=pad(Math.floor(c[id]/60))+':'+pad(c[id]%60)
  for(let id of ['rise','fall','autoOff','blink','reverse','amColor','pmColor','away','eco'])$(id).checked=c[id]
  for(let id of ['peak','top','hold','first','floor','amFrom','amTo','pmFrom','pmTo'])$(id).value=c[id]
- $('tz').value=c.zone
+ $('tz').value=v.newSchedule?-new Date().getTimezoneOffset():c.zone
  for(let id of days)Array.from($(id).children).forEach((b,i)=>{let on=!!(c[id]&(1<<i));b.classList.toggle('yes',on);b.setAttribute('aria-pressed',on)})
  $('ssid').value=v.ssid;$('network').open=!v.ip||!v.clock
  if(v.color!=null)$('tone').value=v.color
@@ -170,5 +185,15 @@ $('cancel').onclick=()=>run('cancel',{},'Затухание остановлен
 $('manual').addEventListener('input',()=>editingUntil=Date.now()+2500)
 document.addEventListener('input',preview)
 setInterval(async()=>{if(!started||busy||document.hidden)return;busy=true;try{draw(await api('status'))}catch{drawStats(null);$('conn').textContent='Нет связи'}finally{busy=false}},4000)
-if(key)login()
+$('version').onchange=()=>{ $('group').max=$('version').value==='0'?255:127 }
+const profile=()=>({version:+$('version').value,group:+$('group').value})
+$('profile').onsubmit=e=>{e.preventDefault();run('profile',profile(),'Параметры лампы сохранены')}
+for(const id of ['pair','unpair'])$(id).onclick=async()=>{
+ if(!$('profile').reportValidity())return
+ if(id==='unpair'&&!confirm('Отвязать пульт от лампы? Другие привязки тоже могут сброситься.'))return
+ await run(id,profile())
+}
+if(location.pathname==='/' && (localStorage.getItem('lang')||navigator.language).startsWith('en')) location.replace('/en')
+else if(key)login()
+$('language').onclick=()=>localStorage.setItem('lang','en')
 </script></html>

@@ -13,4 +13,4 @@ PyYAML==6.0.5
 reedsolo==1.7.0
 six==1.17.0
 tibs==2.0.2
-mpy-cross==1.25.0.post2
+-r requirements-build.txt

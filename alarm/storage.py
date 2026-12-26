@@ -15,7 +15,14 @@ def deadline(n):
     if type(n)!=int or n<0:raise ValueError('deadline')
     return n
 
-checks={'schedule':upgrade,'wifi':credentials,'until':deadline}
+def profile(value):
+    if (type(value)!=list or len(value)!=2 or type(value[0])!=int
+            or value[0] not in (0,1,2) or type(value[1])!=int
+            or not 1<=value[1]<=(255 if value[0]==0 else 127)):
+        raise ValueError('profile')
+    return value
+
+checks={'profile':profile,'schedule':upgrade,'wifi':credentials,'until':deadline}
 
 def read(name,suffix):
     path=name+suffix

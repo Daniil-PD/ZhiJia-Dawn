@@ -15,8 +15,10 @@ async def handle(r,w):
     if head.count(b'\r\n')>48:return
     lines=head.split(b'\r\n')
     method,path,_=lines[0].decode().split()
-    if method=='GET' and path=='/':
+    if method=='GET' and path in ('/','/en','/ru'):
+        english=path=='/en'
         path=svc.ui_path
+        if english:path=path[:-10]+'en.html'
         encoding=''
         for line in lines[1:]:
             if line.lower().startswith(b'accept-encoding:'):

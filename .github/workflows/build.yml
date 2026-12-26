@@ -1,0 +1,50 @@
+name: Firmware and installer
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Deploy installer to GitHub Pages
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-build.txt
+      - run: |
+          for f in alarm/test*.py test_light.py; do python -B "$f" || exit 1; done
+          python build_installer.py
+      - run: |
+          python -m pip install playwright
+          python test_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zhijia-dawn-installer
+          path: outputs/ZhiJia-Dawn-installer.zip
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+        with:
+          path: outputs/site
+  pages:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -17,7 +17,10 @@ def build():
         subprocess.run(compiler+['-s',name+'.py','-o',str(target),str(SRC/(name+'.py'))],check=True)
         files[target.name]=target.read_bytes()
     files['index.html']=(SRC/'index.html').read_bytes()
-    files['index.html.gz']=gzip.compress(files['index.html'],compresslevel=9,mtime=0)
+    from translate_panel import english
+    files['en.html']=english(files['index.html'].decode()).encode()
+    for name in ('index.html','en.html'):
+        files[name+'.gz']=gzip.compress(files[name],compresslevel=9,mtime=0)
     folder='fw_'+hashlib.sha256(b''.join(files.values())).hexdigest()[:12]
     main=(SRC/'main.py').read_text().replace('    import service\n',
         "    sys.path.insert(0,'/"+folder+"')\n    import service\n    service.ui_path='/"+folder+"/index.html'\n")
@@ -37,7 +40,7 @@ assert sys.implementation.version[:2]==(1,25)
 if globals().get('wdt'):wdt.feed()
 gc.collect()
 """+code)
-    run("assert 'key.py' in os.listdir()\nif %r not in os.listdir():os.mkdir(%r)"%(folder,folder))
+    run("assert 'key.py' in os.listdir() or 'setup.dat' in os.listdir()\nif %r not in os.listdir():os.mkdir(%r)"%(folder,folder))
     for name,data in files.items():
         path='main.py' if name=='main.py' else folder+'/'+name
         for offset in range(0,len(data),1800):

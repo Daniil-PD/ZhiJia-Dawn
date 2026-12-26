@@ -1,0 +1,2 @@
+mpy-cross==1.25.0.post2
+littlefs-python==0.19.2
