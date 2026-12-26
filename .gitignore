@@ -1,0 +1,22 @@
+# Local device configuration
+/alarm/key.py
+/board-id.txt
+.env
+.env.*
+!.env.example
+
+# Python and macOS
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Backups, experiments and build products
+/backup/
+/work/
+/outputs/
+*.apk
+*.bin
+*.mpy
+*.log

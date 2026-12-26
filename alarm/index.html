@@ -1,0 +1,174 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Свет · Zhi Jia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10121b;color:#f8f6f4;font:15px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color-scheme:dark}main{max-width:930px;margin:auto;padding:24px 18px 48px}header,.row,.days,.pair,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}b,h2{font-weight:600}header{margin-bottom:22px}header b{font-size:21px;letter-spacing:-.7px}small,label,p{color:#babdcd;line-height:1.55}small{font-size:13px}h2{font-size:20px;margin:0}section,details{padding:21px;border-radius:22px;background:#1c1f2c;border:1px solid #ffffff0f;margin-bottom:14px}button,input,select{font:inherit;border:0;border-radius:12px;padding:12px;background:#303445;color:inherit;min-width:0}button,summary,input[type=range]{cursor:pointer}button:active{transform:scale(.97)}button:hover{filter:brightness(1.13)}button:disabled{opacity:.6}input:not([type=checkbox]),select{display:block;width:100%;margin-top:5px;color:white}input[type=range]{padding:0;accent-color:var(--tone,#ffc797);height:26px;margin:8px 0}input[type=time]{font-size:22px;font-variant-numeric:tabular-nums;padding:11px 8px}label{display:block;font-size:14px;margin-top:16px}.pair>*{flex:1;min-width:0}.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#24263a,#493855);min-height:172px;padding:24px}.hero svg{position:absolute;right:0;bottom:0;height:100%;width:60%;pointer-events:none}.hero div{position:relative}#time{font-size:clamp(38px,7vw,65px);font-weight:300;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:8px 0}.hero small{color:#eee2e7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid section{--tone:#ffc391}.grid section+section{--tone:#c1b6ff}.grid h2,output{color:var(--tone,#ffc391)}.days{gap:5px;margin-top:8px}.days button{padding:10px 0;flex:1;font-size:14px}.days .yes,.primary{background:var(--tone,#ffc391);color:#211923;font-weight:600}.sw{appearance:none;width:47px;height:28px;border-radius:20px;padding:4px;margin:0;cursor:pointer}.sw:before{display:block;content:'';background:white;width:20px;height:20px;border-radius:50%;transition:.2s}.sw:checked{background:var(--tone)}.sw:checked:before{transform:translateX(19px);background:#292131}button.full{width:100%;padding:15px;margin-top:14px}summary{font-size:17px;font-weight:600}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#fff0dd;color:#342220;border-radius:16px;padding:14px 20px;width:max-content;max-width:94%;box-shadow:0 6px 35px #0007;z-index:5}#login{max-width:460px;margin:7vh auto}a{color:#ffd2aa}nav{justify-content:flex-start;flex-wrap:wrap}#save{margin:0 0 16px}#conn{font-size:13px;color:#c5cfdf}#status{max-width:75%}#manual{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}#manual label{margin:0}#note{margin:0 0 15px}p{margin:10px 0 0}#tz{max-width:145px}.grid small{display:block;margin-top:10px}.days button:not(.yes){color:#c3c4d1}#app[hidden],#login[hidden]{display:none}
+@media(max-width:680px){main{padding:18px 12px 30px}.grid{display:block}section,details{padding:17px}.hero{min-height:148px;padding:20px}.hero svg{width:57%}#manual{grid-template-columns:1fr 1fr}#manual label{grid-column:span 2}.hero small{font-size:12px}.row{gap:6px}input[type=time]{font-size:20px}button{min-height:42px}}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 10px;padding:17px 20px}
+#stats div{min-width:0}#stats small{display:block;color:#bbc1d3;font-size:13px}
+#stats b{font-size:19px;display:block;margin-top:5px;font-weight:500;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+#stats #temp{color:#ffc391}#stats #signal{color:#a7dfcf}#stats #free{color:#c1b6ff}
+#stats .muted{font-size:15px;color:#babdcd!important}
+@media(max-width:680px){#stats{grid-template-columns:1fr 1fr;padding:16px;gap:15px 8px}#stats b{font-size:17px}#stats small{font-size:12px}}
+.tone input[type=range]{appearance:none;background:linear-gradient(90deg,#ffad55,#ffe5b6,#fff,#a9ccff);border-radius:8px;height:9px;margin:17px 0}
+.tone input::-webkit-slider-thumb{appearance:none;background:#242533;border:3px solid white;box-shadow:0 1px 5px #0008;width:21px;height:21px;border-radius:50%}
+.tone input::-moz-range-thumb{background:#242533;border:3px solid white;width:16px;height:16px;border-radius:50%}
+.toggle{color:#ebeaf4;border-top:1px solid #ffffff14;padding-top:13px;--tone:#ffc391}
+.toggle .sw{flex:none}#manual .tone{grid-column:1/-1;margin-top:8px}#tools .toggle:first-child{margin:0;padding:0;border:none}
+.tone output{float:right}#tools small{display:block;margin-top:8px}
+#bed{background:linear-gradient(115deg,#29273f,#302943);--tone:#d1c5ff}
+#bed h2{color:#e0d8ff}#bed small,#trip small{display:block;margin-top:10px}
+#bed form{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#bed label{flex:1;min-width:100px}#bed button{flex:2;min-width:155px}
+#bed input{background:#191a2b}#bed button,#bed input{height:46px}
+#trip{--tone:#a7dfcf}#trip .toggle{border:0;margin:0;padding:0;font-weight:600;font-size:18px}
+#cancel{margin-top:12px;width:100%}#bed[hidden],#bed form[hidden]{display:none}
+#energy{float:right;color:#a7dfcf;font-size:13px}
+</style>
+<main><header><b>◒ &nbsp;Свет</b><span id="conn">Zhi Jia · ESP32</span></header>
+<section class="hero"><svg viewBox="0 0 450 175" preserveAspectRatio="xMaxYMax slice"><defs><radialGradient id="glow"><stop stop-color="#ffbc72"/><stop offset=".45" stop-color="#ed836b" stop-opacity=".67"/><stop offset="1" stop-color="#ad6380" stop-opacity="0"/></radialGradient><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ff9867"/></linearGradient></defs><circle cx="323" cy="107" r="180" fill="url(#glow)"/><circle cx="323" cy="107" r="85" fill="none" stroke="#fff3" stroke-dasharray="2 7"/><circle cx="323" cy="107" r="54" fill="url(#sun)"/><path d="M75 175 Q165 95 260 121 T450 87V175" fill="#62435c"/><path d="M50 175 Q180 125 280 143 T450 108V175" fill="#392f4c"/><path d="M150 175 Q235 132 333 154 T450 136V175" fill="#25263a"/></svg><div><small id="date">СВЕТОВОЙ БУДИЛЬНИК</small><div id="time">Рассвет</div><div id="status">Вечер и утро в своём ритме</div></div></section>
+<form id="login"><section><h2>Подключение к лампе</h2><label>Код доступа к модулю<input id="key" type="password" required autocomplete="current-password" placeholder="Пароль сети ZhiJia-E8C8"></label><button class="primary full">Открыть панель</button><p>Код совпадает с паролем точки доступа модуля. Он сохранится в этом браузере.</p></section></form>
+<div id="app" hidden>
+<section id="stats" aria-label="Состояние ESP32-C3">
+<div><small>Температура чипа</small><b id="temp">—</b></div>
+<div><small>Сигнал роутера</small><b id="signal">—</b></div>
+<div title="Память, доступная MicroPython"><small>Свободно ОЗУ</small><b id="free">—</b></div>
+<div><small>Время работы</small><b id="up">—</b></div>
+</section>
+<details><summary>Диагностика</summary><p id="diag" style="white-space:pre-line"></p></details>
+<p id="warnings" role="alert" hidden style="color:#ffb997"></p>
+<details id="network"><summary>Wi-Fi и часы</summary><p id="wifiState"></p><p><a id="link"></a></p><form id="wifi"><label>Домашняя сеть 2,4 ГГц<input id="ssid" required maxlength="32" autocomplete="off"></label><label>Пароль сети<input id="pw" type="password" maxlength="63" autocomplete="off"></label><button class="full">Подключить к Wi-Fi</button></form>
+<p>После подключения вернитесь в домашнюю сеть. Точка модуля отключится через 2 минуты.</p><hr style="border:0;border-top:1px solid #ffffff20;margin:20px 0"><div class="row"><button id="sync">Сверить часы</button><small id="src"></small></div><p>Без интернета установите время с этого устройства. После отключения питания повторите синхронизацию.</p></details>
+<section id="bed"><h2>☾ &nbsp;Быстрый закат</h2>
+<form id="sleepForm"><label>Минуты<input type="number" id="minutes" min="1" max="180" required value="30" inputmode="numeric"></label><button class="primary" id="sleepNow">Я ложусь спать</button></form>
+<small id="sleepHint"></small><button hidden id="cancel">Остановить затухание</button></section>
+<section id="manual"><label>Яркость &nbsp;<output id="lv">50%</output><input id="level" type="range" min="1" max="100" value="50"></label><button id="on" class="primary">Включить</button><button id="off">Выключить</button><label class="tone">Оттенок белого &nbsp;<output id="toneV"></output><input type="range" min="0" max="100" id="tone"></label></section>
+<small style="display:block;margin:0 4px 22px">Оба ползунка применяются вместе. Слева — тёплый свет, справа — холодный. Ручная команда отменяет текущий переход до следующего события. Лампа не сообщает своё состояние.</small>
+<form id="plan"><div class="grid">
+<section><div class="row"><h2>☀ &nbsp;Рассвет</h2><input aria-label="Включить рассвет" class="sw" type="checkbox" id="rise"></div><div class="pair"><label>Начать<input type="time" required id="start"></label><label>Подъём<input type="time" required id="wake"></label></div><small id="riseText"></small><label class="power">Яркость в начале &nbsp;<output id="firstV"></output><input type="range" min="1" max="100" id="first"></label><label>Яркость к подъёму &nbsp;<output id="peakV"></output><input type="range" min="1" max="100" id="peak"></label><label>Выключить через, мин<input type="number" id="hold" min="0" max="360" required></label><small>0 — оставить свет включённым</small><label class="row toggle">Менять оттенок<input type="checkbox" class="sw" id="amColor"></label><div id="amTones"><label class="tone">В начале &nbsp;<output id="amFromV"></output><input type="range" min="0" max="100" id="amFrom"></label><label class="tone">В конце &nbsp;<output id="amToV"></output><input type="range" min="0" max="100" id="amTo"></label></div><label>Дни начала рассвета</label><div class="days" id="amdays"></div></section>
+<section><div class="row"><h2>☾ &nbsp;Закат</h2><input aria-label="Включить закат" class="sw" type="checkbox" id="fall"></div><div class="pair"><label>Начать<input type="time" id="dusk" required></label><label>Завершить<input type="time" id="end" required></label></div><small id="fallText"></small><label>Яркость в начале &nbsp;<output id="topV"></output><input type="range" min="1" max="100" id="top"></label><label class="row toggle">Выключить в конце<input type="checkbox" class="sw" id="autoOff"></label><div id="nightLevel"><label class="power">Оставить яркость &nbsp;<output id="floorV"></output><input type="range" min="1" max="100" id="floor"></label><small>Ночник останется включённым до следующей команды.</small></div><label class="row toggle">Менять оттенок<input type="checkbox" class="sw" id="pmColor"></label><div id="pmTones"><label class="tone">В начале &nbsp;<output id="pmFromV"></output><input type="range" min="0" max="100" id="pmFrom"></label><label class="tone">В конце &nbsp;<output id="pmToV"></output><input type="range" min="0" max="100" id="pmTo"></label></div><label>Дни начала заката</label><div class="days" id="pmdays"></div></section></div>
+<section id="trip"><label class="row toggle">Режим отпуска<input type="checkbox" class="sw" id="away"></label>
+<small>Вместо рассвета и заката свет будет включаться дважды в день на разное время с разной яркостью.</small>
+<div id="windowFields"><div class="pair"><label>Не раньше<input type="time" required id="awayStart"></label><label>Не позже<input type="time" required id="awayEnd"></label></div><small>Период от 1 до 12 часов. Можно выбрать время после полуночи. По возвращении выключите режим и сохраните настройки.</small></div></section>
+<section id="tools"><label class="row toggle">Энергосбережение<input type="checkbox" class="sw" id="eco"></label>
+<small id="powerInfo"></small><small>В экономном режиме процессор работает на 80 МГц. Bluetooth отключается через 20 секунд без команд. Панель остаётся доступной.</small><label class="row toggle">Мигать при передаче<input type="checkbox" class="sw" id="blink"></label><label class="row toggle">Поменять тёплый и холодный местами<input type="checkbox" class="sw" id="reverse"></label><small>Если слева свет холодный, включите эту настройку и сохраните расписание.</small></section><section class="row"><span>Часовой пояс</span><select id="tz" aria-label="Часовой пояс"></select></section><button id="save" class="primary full">Сохранить расписание</button></form><small>Каждый переход длится от 1 минуты до 12 часов. Можно выбрать время после полуночи. Оставьте настенный выключатель включённым.</small>
+</div><div id="msg" hidden role="status"></div></main>
+<script>
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0'), times=['start','wake','dusk','end','awayStart','awayEnd'], days=['amdays','pmdays']
+let editingUntil=0
+let key=localStorage.getItem('lampKey'),busy=false,toast,started=false
+function note(t){$('msg').hidden=false;$('msg').textContent=t;clearTimeout(toast);toast=setTimeout(()=>$('msg').hidden=true,5500)}
+async function api(path,data={}){
+ const res=await fetch('/'+path,{method:'POST',headers:{'X-Key':key,'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(11000)})
+ if(res.status===403){localStorage.removeItem('lampKey');key=null;started=false;$('app').hidden=true;$('login').hidden=false;throw Error('Проверьте код доступа')}
+ const v=await res.json()
+ if(!res.ok)throw Error(({window:'Выберите период отпуска от 1 до 12 часов',minutes:'Укажите от 1 до 180 минут',brightness:'Начальная яркость рассвета должна быть не выше конечной, а у заката — наоборот.',duration:'Переход должен длиться от 1 минуты до 12 часов',overlap:'Расписание пересекается. Проверьте и время после подъёма.',wifi:'Проверьте имя сети и пароль',amdays:'Выберите дни рассвета',pmdays:'Выберите дни заката'})[v.err]||'Проверьте настройки')
+ return v
+}
+function drawStats(m){
+ const u=m?.up
+ $('temp').textContent=m?.temp==null?'—':m.temp+' °C'
+ $('signal').classList.toggle('muted',m?.rssi==null)
+ $('signal').textContent=!m?'—':m.rssi==null?'Нет подключения':m.rssi+' дБм'
+ $('free').textContent=m?.free==null?'—':(m.free/1024).toFixed(1).replace('.',',')+' КиБ'
+ $('up').textContent=u==null?'—':(u>=86400?Math.floor(u/86400)+' дн. ':'')+[Math.floor(u/3600)%24,Math.floor(u/60)%60,u%60].map(pad).join(':')
+}
+function draw(v){
+ if(started && Date.now()>editingUntil && !document.querySelector('#manual input:focus')){
+  if(v.level>0)$('level').value=v.level
+  if(v.color!=null)$('tone').value=v.color
+  preview()
+ }
+ drawStats(v.metrics)
+ const m=v.metrics, age=x=>x==null?'нет с запуска':x<60?'менее минуты назад':Math.floor(x/60)+' мин назад'
+ $('diag').textContent=[
+ 'Светодиод — '+(['ошибок нет','','2 · нет связи с роутером','3 · слабый Wi-Fi','4 · сбой веб-сервера','5 · проверьте часы или NTP','6 · настройки, память, планировщик или Watchdog','7 · Bluetooth или питание'][v.ledCode]||'—'),
+ 'Причина запуска — '+({PWRON_RESET:'питание',HARD_RESET:'аппаратный сброс',WDT_RESET:'сторожевой таймер',DEEPSLEEP_RESET:'сон',SOFT_RESET:'программный сброс'}[m.reset]||'код '+m.reset),
+ 'Сторожевой таймер — '+(m.wdt?'включён':'выключен'),
+ 'Перезапуски сетевых задач — '+m.restarts,
+ 'Минимум свободной памяти после очистки — '+(m.minimum==null?'—':(m.minimum/1024).toFixed(1)+' КиБ'),
+ 'Последняя сверка часов — '+age(m.syncAge),
+ 'Последняя сверка по NTP — '+age(m.ntpAge)
+ ].join('\n')
+ const warnings=[]
+ if(!m.wdt)warnings.push('Сторожевой таймер не запущен.')
+ if(v.ntpError)warnings.push('Не удалось сверить часы по NTP.')
+ if(v.testing)warnings.push('Проверяем новую сеть Wi-Fi…')
+ if(v.wifiError)warnings.push('Новая сеть недоступна. Настройки не изменены.')
+ for(const k of Object.keys(v.faults))warnings.push(({scheduler:'Ошибка расписания',power:'Ошибка питания или Bluetooth',memory:'Мало памяти',wifi:'Перезапуск Wi-Fi',web:'Перезапуск панели'})[k]||k)
+ for(const [k,val] of Object.entries(v.storage))warnings.push(({schedule:'Расписание',wifi:'Wi-Fi',until:'Срок выключения'})[k]+' — '+({backup:'загружена резервная копия',invalid:'данные повреждены',write:'ошибка записи'})[val])
+ $('warnings').hidden=!warnings.length
+ $('warnings').textContent=warnings.join(' · ')
+ $('powerInfo').textContent=(v.metrics.mhz||'—')+' МГц · Bluetooth '+(v.metrics.bt?'активен':'выключен')
+ $('sleepForm').hidden=!!v.left
+ $('cancel').hidden=!v.left
+ $('sleepHint').textContent=v.left?'Осталось '+Math.floor(v.left/60)+' мин '+pad(v.left%60)+' с. При остановке яркость сохранится.':'Старт с '+v.cfg.top+'%. В конце '+(v.cfg.autoOff?'свет погаснет.':'останется '+v.cfg.floor+'%.')+' Используются сохранённые настройки заката.'
+ $('conn').textContent=v.ip?'●  Wi-Fi подключён':'●  Точка доступа'
+ $('date').textContent='ВРЕМЯ НА МОДУЛЕ'
+ $('time').textContent=v.clock||'--:--'
+ $('status').textContent=v.error?'Ошибка передачи BLE':!v.clock?'Сверьте часы':({sleep:'Быстрый закат',away:'Имитация присутствия',rise:'Рассвет',fall:'Закат',hold:'После подъёма',off:'Выключение',night:'Ночник',keep:'Подъём',manual:'Вручную',idle:v.cfg.away?'Режим отпуска':v.cfg.rise||v.cfg.fall?'По расписанию':'Расписание выключено'})[v.mode]+(v.level!=null?' · '+v.level+'%':'')
+ $('src').textContent=({ntp:'Из интернета',phone:'С устройства',rtc:'Часы платы'})[v.src]
+ $('wifiState').textContent=v.ip?'Сеть '+v.ssid+'. Запомните адрес панели':v.ssid?'Подключение к '+v.ssid+'… Если сеть недоступна, проверьте пароль.':'Подключите модуль к домашней сети или работайте напрямую.'
+ $('link').textContent=v.ip?'http://'+v.ip+'/':''
+ $('link').href=$('link').textContent
+}
+const mins=id=>{let [h,m]=$(id).value.split(':').map(Number);return h*60+m}
+function preview(){
+ $('windowFields').hidden=!$('away').checked
+ $('nightLevel').hidden=$('autoOff').checked
+ for(const x of ['am','pm'])$(x+'Tones').hidden=!$(x+'Color').checked
+ for(const x of ['tone','amFrom','amTo','pmFrom','pmTo']){
+ const n=+$(x).value
+ $(x+'V').value=n===50?'Нейтральный':(n<50?'Тёплый ':'Холодный ')+Math.abs(n-50)*2+'%'
+ }
+ for(const id of ['peak','top','level','first','floor'])$(id==='level'?'lv':id+'V').value=$(id).value+'%'
+ for(const [a,b,id] of [['start','wake','riseText'],['dusk','end','fallText']]){
+ let n=mins(b)-mins(a);$(id).textContent=Number.isFinite(n)?((n+1440)%1440)+' мин'+(n<0?' · до следующего дня':''):''
+ }}
+for(let i=-720;i<=840;i+=15)$('tz').add(new Option('UTC'+(i<0?'−':'+')+pad(Math.floor(Math.abs(i)/60))+':'+pad(Math.abs(i)%60),i))
+for(let id of days)'Пн Вт Ср Чт Пт Сб Вс'.split(' ').forEach((d,i)=>{let b=document.createElement('button');b.type='button';b.textContent=d;b.onclick=()=>b.setAttribute('aria-pressed',b.classList.toggle('yes'));$(id).append(b)})
+function fill(v){
+ let c=v.cfg
+ for(let id of times)$(id).value=pad(Math.floor(c[id]/60))+':'+pad(c[id]%60)
+ for(let id of ['rise','fall','autoOff','blink','reverse','amColor','pmColor','away','eco'])$(id).checked=c[id]
+ for(let id of ['peak','top','hold','first','floor','amFrom','amTo','pmFrom','pmTo'])$(id).value=c[id]
+ $('tz').value=c.zone
+ for(let id of days)Array.from($(id).children).forEach((b,i)=>{let on=!!(c[id]&(1<<i));b.classList.toggle('yes',on);b.setAttribute('aria-pressed',on)})
+ $('ssid').value=v.ssid;$('network').open=!v.ip||!v.clock
+ if(v.color!=null)$('tone').value=v.color
+ if(v.level)$('level').value=v.level
+ preview()
+}
+async function run(path,data,text){
+ try{let v=await api(path,data);draw(v);if(text)note(text);return v}
+ catch(e){note(e.name==='Error'?e.message:'Нет связи с модулем. Проверьте Wi-Fi.')}
+}
+async function login(){
+ let v=await run('status',{})
+ if(!v)return
+ localStorage.setItem('lampKey',key);$('login').hidden=true;$('app').hidden=false;started=true
+ if(!v.clock)v=await sync()||v
+ fill(v)
+}
+const sync=()=>run('clock',{utc:Math.floor(Date.now()/1000)},'Часы синхронизированы')
+$('sync').onclick=sync
+$('login').onsubmit=e=>{e.preventDefault();key=$('key').value.trim();login()}
+$('wifi').onsubmit=async e=>{e.preventDefault();if(await run('wifi',{ssid:$('ssid').value,pw:$('pw').value},'Подключаемся к сети…'))$('pw').value=''}
+$('plan').onsubmit=e=>{e.preventDefault();let c={zone:+$('tz').value}
+ for(let id of times)c[id]=mins(id)
+ for(let id of ['peak','top','hold','first','floor','amFrom','amTo','pmFrom','pmTo'])c[id]=+$(id).value
+ for(let id of ['rise','fall','autoOff','blink','reverse','amColor','pmColor','away','eco'])c[id]=$(id).checked
+ for(let id of days)c[id]=Array.from($(id).children).reduce((n,b,i)=>n+(b.classList.contains('yes')?1<<i:0),0)
+ run('save',c,'Расписание сохранено на модуле')}
+$('on').onclick=$('level').onchange=()=>run('light',{level:+$('level').value,tone:+$('tone').value},'Команда принята')
+$('off').onclick=()=>run('light',{level:0},'Команда принята')
+$('tone').onchange=()=>run('tone',{tone:+$('tone').value,level:+$('level').value},'Оттенок отправлен')
+$('minutes').value=localStorage.getItem('bedMinutes')||30
+$('sleepForm').onsubmit=async e=>{e.preventDefault();let minutes=+$('minutes').value
+ $('sleepNow').disabled=true
+ if(await run('sleep',{minutes},'Закат запущен')) localStorage.setItem('bedMinutes',minutes)
+ $('sleepNow').disabled=false}
+$('cancel').onclick=()=>run('cancel',{},'Затухание остановлено')
+$('manual').addEventListener('input',()=>editingUntil=Date.now()+2500)
+document.addEventListener('input',preview)
+setInterval(async()=>{if(!started||busy||document.hidden)return;busy=true;try{draw(await api('status'))}catch{drawStats(null);$('conn').textContent='Нет связи'}finally{busy=false}},4000)
+if(key)login()
+</script></html>
